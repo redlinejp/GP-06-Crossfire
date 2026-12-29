@@ -2,7 +2,7 @@
 
 A standalone four-barrel 25 mm rotary gun pod for Nuclear Option single-player, with 220 rounds and forward or rear mounts on supported pylons.
 
-**[Download the latest GP-06 Crossfire ZIP](https://github.com/redlinejp/GP-06-Crossfire/releases/latest/download/GP-06-Crossfire.zip)** · [All releases](https://github.com/redlinejp/GP-06-Crossfire/releases) · by redline_jp
+**[Download the latest GP-06 Crossfire ZIP](https://github.com/redlinejp/GP-06-Crossfire/releases/latest/download/GP-06-Crossfire.zip)** · [All releases](https://github.com/redlinejp/GP-06-Crossfire/releases) · [Build from source](BUILD.md) · by redline_jp
 
 ## Version 0.4.6
 
@@ -36,3 +36,11 @@ In **Free Flight on Heartland**, choose a stock CI-22 or the optional [CI-22B](h
 ## Uninstall
 
 Close the game. Disable the entry in NOMM or remove **GP06Crossfire.dll** from the plugins folder for a manual install. Restore your backup if you need the previous version.
+
+## Source and compatibility
+
+[Plugin source](src/) · [Build instructions](BUILD.md)
+
+This mod can be installed on its own. The five standalone plugins passed offline loader checks individually and together on Nuclear Option 0.35.4. Combined gameplay, multiplayer and Steam Deck operation remain unverified for this set.
+
+Other Nuclear Option mods — [CI-22B](https://github.com/redlinejp/CI-22B) · [Flightview](https://github.com/redlinejp/Flightview) · [AceTargeting](https://github.com/redlinejp/AceTargeting) · [TracerCam](https://github.com/redlinejp/TracerCam)
