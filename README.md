@@ -10,6 +10,22 @@ Adds compatibility with the CI-22B 1.4.0 aircraft identifier and keeps standalon
 
 **Upgrading** — Replace the existing GP06Crossfire.dll. If you also fly the CI-22B, update it to 1.4.0.
 
+## Screenshots
+
+In-game frames from a Crossfire 0.4.5 pass with the optional CI-22B 1.3.4. Crossfire also works on compatible stock aircraft. [Jump to installation](#installation).
+
+**Under the wing**
+
+The barrels pivot below the pod housings as spent cases fall clear of the aircraft.
+
+[![Crossfire pods firing below the wing with brass falling from the case ports](screenshots/crossfire-burst.jpg)](screenshots/crossfire-burst.jpg)
+
+**On a firing pass**
+
+The rear view shows the separate streams of brass and the impacts along the road.
+
+[![The Cricket banking over a road as the gun pods fire and impacts appear below](screenshots/crossfire-pass.jpg)](screenshots/crossfire-pass.jpg)
+
 ## Installation
 
 Tested in single player on Windows with Nuclear Option 0.35.4 and BepInEx 5.4.23.6. Close the game and back up your current mod and active pack outside the game folder. Extract the downloaded ZIP in Downloads. Choose one installation method.
