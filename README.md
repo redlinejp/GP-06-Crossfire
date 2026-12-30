@@ -4,11 +4,11 @@ A standalone four-barrel 25 mm rotary gun pod for Nuclear Option single-player, 
 
 **[Download the latest GP-06 Crossfire ZIP](https://github.com/redlinejp/GP-06-Crossfire/releases/latest/download/GP-06-Crossfire.zip)** · [All releases](https://github.com/redlinejp/GP-06-Crossfire/releases) · [Build from source](BUILD.md) · by redline_jp
 
-## Version 0.4.7
+## Version 0.4.8
 
-The turret checks the actual barrel length as it moves. Firing still checks the path beyond the muzzle. The sensor clears stale contacts during manual operation too.
+Install GP-06 on its own to use it on the stock CI-22, T/A-30, VT-7, A-19, UH-90, SAH-46 and VL-49. The loader no longer lists CI-22B as a dependency. If you also install CI-22B, its compatible pylons get the same pod options.
 
-**Upgrading** — Replace the existing GP06Crossfire.dll. If you also fly the CI-22B, use 1.4.0 or newer.
+**Upgrading** — Replace the existing GP06Crossfire.dll. If you also fly the optional CI-22B, use version 1.4.0 or newer of that aircraft.
 
 ## Screenshots
 
@@ -57,6 +57,6 @@ Close the game. Disable the entry in NOMM or remove **GP06Crossfire.dll** from t
 
 [Plugin source](src/) · [Build instructions](BUILD.md)
 
-This mod can be installed on its own. The five standalone plugins passed offline loader checks individually and together on Nuclear Option 0.35.4. Combined gameplay, multiplayer and Steam Deck operation remain unverified for this set.
+The ZIP contains the guide and one plugin, **NOMM/GP06Crossfire.dll**. The pod models and paint are included in that plugin. The mod registers its weapons during offline play only.
 
 Other Nuclear Option mods — [CI-22B](https://github.com/redlinejp/CI-22B) · [Flightview](https://github.com/redlinejp/Flightview) · [AceTargeting](https://github.com/redlinejp/AceTargeting) · [TracerCam](https://github.com/redlinejp/TracerCam)

@@ -9,15 +9,16 @@ using NuclearOption.SavedMission;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-[assembly: System.Reflection.AssemblyVersion("0.4.7.0")]
+[assembly: System.Reflection.AssemblyVersion("0.4.8.0")]
 namespace GP06
 {
-    [BepInPlugin(Id, "GP-06 Crossfire", "0.4.7")]
+    [BepInPlugin(Id, "GP-06 Crossfire", "0.4.8")]
     [BepInProcess("NuclearOption.exe")]
-    [BepInDependency(Cricket, BepInDependency.DependencyFlags.SoftDependency)]
     public sealed partial class Plugin : BaseUnityPlugin
     {
         internal const string Id = "local.nuclearoption.gp06";
+        // Order the catalog patches only when the optional aircraft is present.
+        // Stock mounts need no other plugin, regardless of loader order.
         const string Cricket = "local.nuclearoption.ci22b";
         internal const string Key = "GP06_Crossfire";
         internal const string RearKey = "GP06_Crossfire_Rear";
