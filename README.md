@@ -4,11 +4,11 @@ A standalone four-barrel 25 mm rotary gun pod for Nuclear Option single-player, 
 
 **[Download the latest GP-06 Crossfire ZIP](https://github.com/redlinejp/GP-06-Crossfire/releases/latest/download/GP-06-Crossfire.zip)** · [All releases](https://github.com/redlinejp/GP-06-Crossfire/releases) · [Build from source](BUILD.md) · by redline_jp
 
-## Version 0.4.6
+## Version 0.4.7
 
-Adds compatibility with the CI-22B 1.4.0 aircraft identifier and keeps standalone support for stock aircraft. Includes the revised liner around the gun mount.
+The turret checks the actual barrel length as it moves. Firing still checks the path beyond the muzzle. The sensor clears stale contacts during manual operation too.
 
-**Upgrading** — Replace the existing GP06Crossfire.dll. If you also fly the CI-22B, update it to 1.4.0.
+**Upgrading** — Replace the existing GP06Crossfire.dll. If you also fly the CI-22B, use 1.4.0 or newer.
 
 ## Screenshots
 
@@ -28,7 +28,7 @@ The rear view shows the separate streams of brass and the impacts along the road
 
 ## Installation
 
-Tested in single player on Windows with Nuclear Option 0.35.4 and BepInEx 5.4.23.6. Close the game and back up your current mod and active pack outside the game folder. Extract the downloaded ZIP in Downloads. Choose one installation method.
+Built for single player on Windows with Nuclear Option 0.35.4 and BepInEx 5.4.23.6. Close the game and back up your current mod and active pack outside the game folder. Extract the downloaded ZIP in Downloads. Choose one installation method.
 
 ### Nuclear Option Mod Manager (NOMM 5.6.0)
 

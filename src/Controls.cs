@@ -1,83 +1,10 @@
 using System;
-using System.Collections.Generic;
-using System.Reflection;
-using HarmonyLib;
 using UnityEngine;
 
 namespace GP06
 {
-    // A single listener for all Crossfires on one aircraft. The Cricket's
-    // optical detector clears its public list at the start of a scan, then
-    // reports contacts asynchronously. Keep the last scan during that gap.
     public sealed partial class Clearance
     {
-        struct Seen { public Unit unit; public float when; public int pass; }
-        readonly List<Seen> contacts = new List<Seen>(32);
-        TargetDetector sensor;
-        int pass;
-        float scanTime, lifetime;
-        static readonly FieldInfo Interval = AccessTools.Field(typeof(TargetDetector),"checkInterval");
-
-        void NewScan() { pass++; scanTime=Time.timeSinceLevelLoad; }
-        void SeenUnit(Unit unit)
-        {
-            if(!unit || unit.disabled || !sensor)return;
-            var entry=new Seen{unit=unit,when=Time.timeSinceLevelLoad,pass=pass};
-            for(int i=0;i<contacts.Count;i++){
-                if(contacts[i].unit==unit){contacts[i]=entry;return;}
-            }
-            contacts.Add(entry);
-        }
-        void SensorLost(TargetDetector lost) { if(lost==sensor)Disconnect(); }
-        void Disconnect()
-        {
-            if(sensor){
-                sensor.onScan-=NewScan;
-                sensor.onDetectTarget-=SeenUnit;
-                sensor.onDisabled-=SensorLost;
-            }
-            sensor=null;
-            contacts.Clear();
-        }
-        void OnDisable(){ Disconnect(); Unwatch(); }
-
-        internal static bool Online(Aircraft ac)
-        {
-            if(!ac || !ac.NetworkHQ || ac.disabled)return false;
-            var d=ac.EOTS;
-            return d && d.activated && d.IsOperational() && d.GetAttachedUnit()==ac && d.GetScanPoint() &&
-                d.gameObject.activeInHierarchy && ac.NetworkHQ && !ac.disabled;
-        }
-        internal void Listen(Aircraft ac)
-        {
-            var d=Online(ac)?ac.EOTS:null;
-            if(ReferenceEquals(d,sensor))return;
-            Disconnect();
-            if(!d)return;
-            sensor=d;
-            lifetime=Mathf.Clamp(Interval!=null?(float)Interval.GetValue(sensor):2f,.25f,4f)+.25f;
-            sensor.onScan+=NewScan;
-            sensor.onDetectTarget+=SeenUnit;
-            sensor.onDisabled+=SensorLost;
-            NewScan();
-            foreach(var u in sensor.detectedTargets)SeenUnit(u);
-        }
-        bool Recent(int i)
-        {
-            Seen c=contacts[i];
-            float now=Time.timeSinceLevelLoad;
-            return c.unit && !c.unit.disabled && now-c.when<lifetime &&
-                (c.pass==pass || (c.pass==pass-1 && now-scanTime<.15f));
-        }
-        internal bool Sees(Aircraft ac,Unit u)
-        {
-            if(!Online(ac) || ac.EOTS!=sensor || !u || u==ac || u.disabled || !u.NetworkHQ ||
-                ac.NetworkHQ==u.NetworkHQ || !ac.NetworkHQ.IsTargetBeingTracked(u))return false;
-            for(int i=0;i<contacts.Count;i++)
-                if(contacts[i].unit==u)
-                    return Recent(i) && sensor.InVisualRange(u) && u.LineOfSight(sensor.GetScanPoint().position,sensor.GetVisualMagnification());
-            return false;
-        }
         static float Opportunity(Aircraft ac,WeaponStation station,Unit u,float range)
         {
             var track=ac.NetworkHQ.GetTrackingData(u.persistentID);
@@ -99,7 +26,7 @@ namespace GP06
             bool beyond=false,inside=false;
             if(!sensor)return null;
             for(int i=contacts.Count-1;i>=0;i--){
-                if(!Recent(i)){contacts.RemoveAt(i);continue;}
+                if(!Recent(i))continue;
                 Unit u=contacts[i].unit;
                 float range;
                 if(!rig.InSearchRange(u,out range) || !Sees(ac,u) || rig.Deferred(u))continue;

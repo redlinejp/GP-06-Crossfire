@@ -9,10 +9,10 @@ using NuclearOption.SavedMission;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-[assembly: System.Reflection.AssemblyVersion("0.4.6.0")]
+[assembly: System.Reflection.AssemblyVersion("0.4.7.0")]
 namespace GP06
 {
-    [BepInPlugin(Id, "GP-06 Crossfire", "0.4.6")]
+    [BepInPlugin(Id, "GP-06 Crossfire", "0.4.7")]
     [BepInProcess("NuclearOption.exe")]
     [BepInDependency(Cricket, BepInDependency.DependencyFlags.SoftDependency)]
     public sealed partial class Plugin : BaseUnityPlugin
